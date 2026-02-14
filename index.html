@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Program Perpustakaan</title>
+</head>
+<body>
+
+<h2>Perpustakaan 'Kecil-Kecilan'</h2>
+
+Nama Penyewa: <input type="text" id="nama"><br><br>
+
+Kode Buku:
+<select id="kode">
+    <option value="C">C - Cerpen (500)</option>
+    <option value="K">K - Komik (700)</option>
+    <option value="N">N - Novel (1000)</option>
+</select><br><br>
+
+Banyak Pinjam: <input type="number" id="jumlah"><br><br>
+
+<button onclick="hitung()">Hitung</button>
+
+<p id="hasil"></p>
+
+<script>
+function hitung() {
+    let nama = document.getElementById("nama").value;
+    let kode = document.getElementById("kode").value;
+    let jumlah = parseInt(document.getElementById("jumlah").value);
+
+    let tarif = 0;
+    let jenis = "";
+
+    if (kode == "C") {
+        tarif = 500;
+        jenis = "Cerpen";
+    } 
+    else if (kode == "K") {
+        tarif = 700;
+        jenis = "Komik";
+    } 
+    else if (kode == "N") {
+        tarif = 1000;
+        jenis = "Novel";
+    }
+
+    let total = tarif * jumlah;
+
+    document.getElementById("hasil").innerHTML =
+        "Nama Penyewa: " + nama +
+        "<br>Jenis Buku: " + jenis +
+        "<br>Tarif: Rp " + tarif +
+        "<br>Total Bayar: Rp " + total.toLocaleString();
+}
+</script>
+
+</body>
+</html>
